@@ -5,6 +5,8 @@ namespace PHPStan\Rules\Symfony;
 use PHPStan\Rules\Rule;
 use PHPStan\Symfony\XmlServiceMapFactory;
 use PHPStan\Testing\RuleTestCase;
+use ReflectionClass;
+
 use function class_exists;
 use function interface_exists;
 
@@ -34,7 +36,10 @@ final class ContainerInterfacePrivateServiceRuleFakeTest extends RuleTestCase
 
 	public function testGetPrivateServiceInAbstractController(): void
 	{
-		if (!class_exists('Symfony\Bundle\FrameworkBundle\Controller\Controller')) {
+		if (!class_exists('Symfony\Bundle\FrameworkBundle\Controller\AbstractController')) {
+			self::markTestSkipped();
+		}
+		if (!(new ReflectionClass('Symfony\Bundle\FrameworkBundle\Controller\AbstractController'))->hasMethod('get')) {
 			self::markTestSkipped();
 		}
 		$this->analyse(

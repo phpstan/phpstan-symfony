@@ -3,6 +3,8 @@
 namespace PHPStan\Type\Symfony;
 
 use PHPStan\Testing\TypeInferenceTestCase;
+use ReflectionClass;
+
 use function class_exists;
 
 class ExtensionWithoutContainerTest extends TypeInferenceTestCase
@@ -24,6 +26,10 @@ class ExtensionWithoutContainerTest extends TypeInferenceTestCase
 		}
 
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/ExampleAbstractControllerWithoutContainer.php');
+
+		if ((new ReflectionClass('Symfony\Bundle\FrameworkBundle\Controller\AbstractController'))->hasMethod('get')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/ExampleAbstractControllerServicesWithoutContainer.php');
+		}
 	}
 
 	/**
