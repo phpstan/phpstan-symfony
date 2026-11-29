@@ -12,7 +12,7 @@ abstract class AbstractController
 	 * @template TData
 	 *
 	 * @param class-string<TFormType> $type
-	 * @param TData                   $data
+	 * @param TData|null              $data
 	 * @param array<string, mixed>    $options
 	 *
 	 * @phpstan-return ($data is null ? FormInterface<null|TData> : FormInterface<TData>)

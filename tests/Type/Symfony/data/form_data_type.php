@@ -73,6 +73,12 @@ class FormFactoryAwareClass
 		assertType('GenericFormDataType\DataClass|null', $form->getData());
 	}
 
+	public function doSomethingExplicitNull(): void
+	{
+		$form = $this->formFactory->create(DataClassType::class, null);
+		assertType('GenericFormDataType\DataClass|null', $form->getData());
+	}
+
 	public function doSomethingWithBuilder(): void
 	{
 		$builder = $this->formFactory->createBuilder(DataClassType::class, new DataClass());
