@@ -23,7 +23,7 @@ echo "    $(php -r 'echo PHP_VERSION;') (${SECONDS}s)"
 step "Composer"
 if ! command -v composer >/dev/null 2>&1; then
 	tmp="$(mktemp -d)"
-	curl -fsSL -o "$tmp/composer.phar" https://getcomposer.org/download/latest-stable/composer.phar
+	curl -fsSL --compressed -o "$tmp/composer.phar" https://getcomposer.org/download/latest-stable/composer.phar
 	curl -fsSL -o "$tmp/composer.phar.sha256sum" https://getcomposer.org/download/latest-stable/composer.phar.sha256sum
 	(cd "$tmp" && sed 's/ .*/  composer.phar/' composer.phar.sha256sum | sha256sum -c --quiet)
 	sudo install -m 0755 "$tmp/composer.phar" /usr/local/bin/composer
