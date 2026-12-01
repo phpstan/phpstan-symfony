@@ -278,6 +278,19 @@ services:
 		factory: PHPStan\Type\Symfony\Form\FormInterfaceDynamicReturnTypeExtension
 		tags: [phpstan.broker.dynamicMethodReturnTypeExtension]
 
+	# #[AsFormType] classes as form types
+	-
+		class: PHPStan\Type\Symfony\Form\AsFormTypeHelper
+	-
+		factory: PHPStan\Type\Symfony\Form\AsFormTypeDynamicReturnTypeExtension(Symfony\Component\Form\FormFactoryInterface)
+		tags: [phpstan.broker.dynamicMethodReturnTypeExtension]
+	-
+		factory: PHPStan\Type\Symfony\Form\AsFormTypeDynamicReturnTypeExtension(Symfony\Bundle\FrameworkBundle\Controller\AbstractController)
+		tags: [phpstan.broker.dynamicMethodReturnTypeExtension]
+	-
+		class: PHPStan\Type\Symfony\Form\AsFormTypeIgnoreErrorExtension
+		tags: [phpstan.ignoreErrorExtension]
+
 	# Command::getHelper() return type
 	-
 		factory: PHPStan\Type\Symfony\CommandGetHelperDynamicReturnTypeExtension
