@@ -94,10 +94,9 @@ final class MessageMapFactory
 			$className = $reflectionClass->getName();
 
 			foreach ($className::getHandledMessages() as $index => $value) {
-				$containOptions = self::containOptions($index, $value);
-				if ($containOptions === true) {
+				if (self::isMessageWithOptions($index, $value)) {
 					yield $index => $value;
-				} elseif ($containOptions === false) {
+				} elseif (self::isMessageWithoutOptions($index, $value)) {
 					yield $value => ['method' => self::DEFAULT_HANDLER_METHOD];
 				}
 			}
@@ -136,18 +135,21 @@ final class MessageMapFactory
 	 * @param mixed $value
 	 * @phpstan-assert-if-true =class-string $index
 	 * @phpstan-assert-if-true =array<string, mixed> $value
-	 * @phpstan-assert-if-false =int $index
-	 * @phpstan-assert-if-false =class-string $value
 	 */
-	private static function containOptions($index, $value): ?bool
+	private static function isMessageWithOptions($index, $value): bool
 	{
-		if (is_string($index) && class_exists($index) && is_array($value)) {
-			return true;
-		} elseif (is_int($index) && is_string($value) && class_exists($value)) {
-			return false;
-		}
+		return is_string($index) && class_exists($index) && is_array($value);
+	}
 
-		return null;
+	/**
+	 * @param mixed $index
+	 * @param mixed $value
+	 * @phpstan-assert-if-true =int $index
+	 * @phpstan-assert-if-true =class-string $value
+	 */
+	private static function isMessageWithoutOptions($index, $value): bool
+	{
+		return is_int($index) && is_string($value) && class_exists($value);
 	}
 
 }
