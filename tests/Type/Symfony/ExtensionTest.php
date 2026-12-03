@@ -3,6 +3,7 @@
 namespace PHPStan\Type\Symfony;
 
 use PHPStan\Testing\TypeInferenceTestCase;
+use ReflectionClass;
 use ReflectionMethod;
 use Symfony\Component\HttpFoundation\Request;
 use function class_exists;
@@ -55,6 +56,10 @@ class ExtensionTest extends TypeInferenceTestCase
 
 		if (class_exists('Symfony\Bundle\FrameworkBundle\Controller\AbstractController')) {
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/ExampleAbstractController.php');
+
+			if ((new ReflectionClass('Symfony\Bundle\FrameworkBundle\Controller\AbstractController'))->hasMethod('get')) {
+				yield from $this->gatherAssertTypes(__DIR__ . '/data/ExampleAbstractControllerServices.php');
+			}
 		}
 
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/serializer.php');
