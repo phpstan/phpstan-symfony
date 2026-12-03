@@ -1,5 +1,6 @@
 *.php text eol=lf
 
+.agents export-ignore
 .github export-ignore
 tests export-ignore
 tmp export-ignore
