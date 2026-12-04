@@ -22,6 +22,7 @@
     "symfony/framework-bundle": "<3.0"
   },
   "require-dev": {
+    "nikic/php-parser": "^5.10.0",
     "php-parallel-lint/php-parallel-lint": "^1.2",
     "phpstan/phpstan-phpunit": "^2.0.13",
     "phpstan/phpstan-strict-rules": "^2.0",
