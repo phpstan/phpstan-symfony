@@ -22,6 +22,7 @@
     "symfony/framework-bundle": "<3.0"
   },
   "require-dev": {
+    "nikic/php-parser": "^5.10.0",
     "php-parallel-lint/php-parallel-lint": "^1.2",
     "phpstan/phpstan-phpunit": "^2.0.13",
     "phpstan/phpstan-strict-rules": "^2.0",
@@ -34,6 +35,7 @@
     "symfony/framework-bundle": "^5.4 || ^6.1",
     "symfony/http-foundation": "^5.4 || ^6.1",
     "symfony/messenger": "^5.4",
+    "symfony/options-resolver": "^5.4 || ^6.1 || ^7.4 || ^8.1",
     "symfony/polyfill-php80": "^1.24",
     "symfony/serializer": "^5.4",
     "symfony/service-contracts": "^2.2.0"
