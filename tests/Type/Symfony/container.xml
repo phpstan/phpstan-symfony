@@ -17,6 +17,10 @@
             <parameter>es</parameter>
             <parameter>fr</parameter>
         </parameter>
+        <parameter key="app.sparse_list" type="collection">
+            <parameter key="1">en</parameter>
+            <parameter key="3">es</parameter>
+        </parameter>
         <parameter key="app.list_of_int" type="collection">
             <parameter>123</parameter>
             <parameter>456</parameter>
