@@ -24,9 +24,6 @@ class StubFilesExtensionLoader implements StubFilesExtension
 
 		if ($this->isInstalledVersionBelow('symfony/console', '6.2.0.0')) {
 			$files[] = $stubsDir . '/Symfony/Component/Console/Command.stub';
-			$files[] = $stubsDir . '/Symfony/Component/Console/Exception/ExceptionInterface.stub';
-			$files[] = $stubsDir . '/Symfony/Component/Console/Exception/InvalidArgumentException.stub';
-			$files[] = $stubsDir . '/Symfony/Component/Console/Exception/LogicException.stub';
 			$files[] = $stubsDir . '/Symfony/Component/Console/Helper/HelperInterface.stub';
 		}
 

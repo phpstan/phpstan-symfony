@@ -7,9 +7,9 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 interface ExtensionInterface
 {
     /**
-     * @param array<mixed> $configs
+     * @phpstan-phpdoc-additive
      *
-     * @throws \InvalidArgumentException
+     * @param array<mixed> $configs
      */
     public function load(array $configs, ContainerBuilder $container): void;
 }

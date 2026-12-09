@@ -8,9 +8,9 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 interface AuthenticatorFactoryInterface
 {
     /**
-     * @param array<string, mixed> $config
+     * @phpstan-phpdoc-additive
      *
-     * @return string|string[]
+     * @param array<string, mixed> $config
      */
     public function createAuthenticator(ContainerBuilder $container, string $firewallName, array $config, string $userProviderId);
 }
