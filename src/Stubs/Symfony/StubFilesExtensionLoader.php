@@ -57,6 +57,18 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/Symfony/Component/Form/FormFactoryInterface.stub';
 		}
 
+		// symfony/form 5.x declares getIsEmptyCallback() and setIsEmptyCallback() with @method, 6.0 natively
+		if (
+			$this->isInstalledVersionAtLeast('symfony/form', '5.1.0.0')
+			&& $this->isInstalledVersionBelow('symfony/form', '6.0.0.0')
+		) {
+			$files[] = $stubsDir . '/Symfony/Component/Form/FormConfigBuilderInterfaceWithIsEmptyCallback.stub';
+			$files[] = $stubsDir . '/Symfony/Component/Form/FormConfigInterfaceWithIsEmptyCallback.stub';
+		} else {
+			$files[] = $stubsDir . '/Symfony/Component/Form/FormConfigBuilderInterface.stub';
+			$files[] = $stubsDir . '/Symfony/Component/Form/FormConfigInterface.stub';
+		}
+
 		if ($this->isInstalledVersionBelow('symfony/form', '6.2.0.0')) {
 			$files[] = $stubsDir . '/Symfony/Component/Form/Exception/ExceptionInterface.stub';
 			$files[] = $stubsDir . '/Symfony/Component/Form/Exception/RuntimeException.stub';

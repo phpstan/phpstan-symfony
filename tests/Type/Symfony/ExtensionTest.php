@@ -3,7 +3,9 @@
 namespace PHPStan\Type\Symfony;
 
 use PHPStan\Testing\TypeInferenceTestCase;
+use ReflectionClass;
 use ReflectionMethod;
+use Symfony\Component\Form\FormConfigInterface;
 use Symfony\Component\HttpFoundation\Request;
 use function class_exists;
 use function interface_exists;
@@ -68,6 +70,11 @@ class ExtensionTest extends TypeInferenceTestCase
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/FormInterface_getErrors.php');
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/cache.php');
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/form_data_type.php');
+
+		$formConfig = new ReflectionClass(FormConfigInterface::class);
+		if ($formConfig->hasMethod('getIsEmptyCallback') || strpos((string) $formConfig->getDocComment(), 'getIsEmptyCallback()') !== false) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/form_config_is_empty_callback.php');
+		}
 
 		if (interface_exists('Symfony\Component\Form\Flow\FormFlowTypeInterface')) {
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/form_flow.php');
