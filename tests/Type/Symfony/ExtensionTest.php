@@ -80,6 +80,11 @@ class ExtensionTest extends TypeInferenceTestCase
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/voter_interface.php');
 		}
 
+		$validatorVersion = InstalledVersions::getVersion('symfony/validator');
+		if ($validatorVersion !== null && version_compare($validatorVersion, '7.1.0.0', '<')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/constraint.php');
+		}
+
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/FormInterface_getErrors.php');
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/cache.php');
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/form_data_type.php');
