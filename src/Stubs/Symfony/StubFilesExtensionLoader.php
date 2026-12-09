@@ -173,9 +173,14 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/Symfony/Component/Serializer/Normalizer/NormalizableInterfaceWithArrayObject.stub';
 		}
 
-		if ($this->isInstalledVersionBelow('symfony/validator', '5.4.0.0')) {
-			$files[] = $stubsDir . '/Symfony/Component/Validator/ConstraintViolationInterface.stub';
+		// symfony/validator declares ConstraintViolationListInterface::__toString() with @method from 6.1
+		if ($this->isInstalledVersionBelow('symfony/validator', '6.1.0.0')) {
 			$files[] = $stubsDir . '/Symfony/Component/Validator/ConstraintViolationListInterface.stub';
+		}
+
+		// symfony/validator declares all @method tags of ConstraintViolationInterface from 6.3
+		if ($this->isInstalledVersionBelow('symfony/validator', '6.3.0.0')) {
+			$files[] = $stubsDir . '/Symfony/Component/Validator/ConstraintViolationInterface.stub';
 		}
 
 		if ($this->isInstalledVersionBelow('symfony/validator', '7.1.0.0')) {
