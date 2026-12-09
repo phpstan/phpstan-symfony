@@ -3,12 +3,16 @@
 namespace Symfony\Component\Form;
 
 /**
+ * @phpstan-phpdoc-additive
+ *
  * @template TData
  */
 interface FormConfigInterface
 {
 
     /**
+     * @phpstan-phpdoc-additive
+     *
      * @return TData
      */
     public function getData(): mixed;

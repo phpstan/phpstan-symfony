@@ -11,7 +11,8 @@ interface VoterInterface
 	public const ACCESS_DENIED = -1;
 
 	/**
-	 * @param mixed   $subject
+	 * @phpstan-phpdoc-additive
+	 *
 	 * @param mixed[] $attributes
 	 *
 	 * @return self::ACCESS_*

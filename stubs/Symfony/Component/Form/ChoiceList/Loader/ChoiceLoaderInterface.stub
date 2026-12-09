@@ -5,18 +5,16 @@ namespace Symfony\Component\Form\ChoiceList\Loader;
 interface ChoiceLoaderInterface
 {
     /**
-     * @param array<string> $values
-     * @param callable|null $value
+     * @phpstan-phpdoc-additive
      *
      * @return array<mixed>
      */
     public function loadChoicesForValues(array $values, $value = null);
 
     /**
-     * @param array<mixed> $choices
-     * @param callable|null $value
+     * @phpstan-phpdoc-additive
      *
-     * @return array<string>
+     * @param array<mixed> $choices
      */
     public function loadValuesForChoices(array $choices, $value = null);
 }

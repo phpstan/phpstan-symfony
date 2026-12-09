@@ -7,6 +7,8 @@ use Symfony\Component\Form\Extension\Core\Type\FormType;
 interface FormFactoryInterface
 {
 	/**
+	 * @phpstan-phpdoc-additive
+	 *
 	 * @template TFormType of FormTypeInterface<TData>
 	 * @template TData
 	 *
@@ -15,26 +17,26 @@ interface FormFactoryInterface
 	 * @param array<string, mixed>    $options
 	 *
 	 * @phpstan-return ($data is null ? FormInterface<null|TData> : FormInterface<TData>)
-	 *
-	 * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
 	 */
 	public function create(string $type = FormType::class, $data = null, array $options = []): FormInterface;
 
 	/**
+	 * @phpstan-phpdoc-additive
+	 *
 	 * @template TFormType of FormTypeInterface<TData>
 	 * @template TData
 	 *
-	  * @param class-string<TFormType> $type
+	 * @param class-string<TFormType> $type
 	 * @param TData|null              $data
 	 * @param array<string, mixed>    $options
 	 *
 	 * @phpstan-return ($data is null ? FormInterface<null|TData> : FormInterface<TData>)
-	 *
-	 * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
 	 */
 	public function createNamed(string $name, string $type = FormType::class, $data = null, array $options = []): FormInterface;
 
 	/**
+	 * @phpstan-phpdoc-additive
+	 *
 	 * @template TFormType of FormTypeInterface<TData>
 	 * @template TData
 	 *
@@ -43,12 +45,12 @@ interface FormFactoryInterface
 	 * @param array<string, mixed>    $options
 	 *
 	 * @phpstan-return ($data is null ? FormBuilderInterface<null|TData> : FormBuilderInterface<TData>)
-	 *
-	 * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
 	 */
 	public function createBuilder(string $type = FormType::class, $data = null, array $options = []): FormBuilderInterface;
 
 	/**
+	 * @phpstan-phpdoc-additive
+	 *
 	 * @template TFormType of FormTypeInterface<TData>
 	 * @template TData
 	 *
@@ -57,8 +59,6 @@ interface FormFactoryInterface
 	 * @param array<string, mixed>    $options
 	 *
 	 * @phpstan-return ($data is null ? FormBuilderInterface<null|TData> : FormBuilderInterface<TData>)
-	 *
-	 * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
 	 */
 	public function createNamedBuilder(string $name, string $type = FormType::class, $data = null, array $options = []): FormBuilderInterface;
 }

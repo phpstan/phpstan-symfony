@@ -5,8 +5,8 @@ namespace Symfony\Component\Serializer\Normalizer;
 interface ContextAwareNormalizerInterface extends NormalizerInterface
 {
     /**
-     * @param mixed $data
-     * @param string|null $format
+     * @phpstan-phpdoc-additive
+     *
      * @param array<mixed> $context
      * @return bool
      */

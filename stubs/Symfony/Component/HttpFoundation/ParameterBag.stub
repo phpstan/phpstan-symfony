@@ -8,6 +8,8 @@ namespace Symfony\Component\HttpFoundation;
 class ParameterBag implements \IteratorAggregate
 {
     /**
+     * @phpstan-phpdoc-additive
+     *
      * @return array<mixed>
      */
     public function all(?string $key = null): array

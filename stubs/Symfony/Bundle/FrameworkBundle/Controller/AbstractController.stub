@@ -8,6 +8,8 @@ use Symfony\Component\Form\FormTypeInterface;
 abstract class AbstractController
 {
 	/**
+	 * @phpstan-phpdoc-additive
+	 *
 	 * @template TFormType of FormTypeInterface<TData>
 	 * @template TData
 	 *

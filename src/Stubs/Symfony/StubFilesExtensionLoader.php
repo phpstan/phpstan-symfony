@@ -24,9 +24,6 @@ class StubFilesExtensionLoader implements StubFilesExtension
 
 		if ($this->isInstalledVersionBelow('symfony/console', '6.2.0.0')) {
 			$files[] = $stubsDir . '/Symfony/Component/Console/Command.stub';
-			$files[] = $stubsDir . '/Symfony/Component/Console/Exception/ExceptionInterface.stub';
-			$files[] = $stubsDir . '/Symfony/Component/Console/Exception/InvalidArgumentException.stub';
-			$files[] = $stubsDir . '/Symfony/Component/Console/Exception/LogicException.stub';
 			$files[] = $stubsDir . '/Symfony/Component/Console/Helper/HelperInterface.stub';
 		}
 
@@ -55,18 +52,6 @@ class StubFilesExtensionLoader implements StubFilesExtension
 		} else {
 			$files[] = $stubsDir . '/Symfony/Bundle/FrameworkBundle/Controller/AbstractController.stub';
 			$files[] = $stubsDir . '/Symfony/Component/Form/FormFactoryInterface.stub';
-		}
-
-		// symfony/form 5.x declares getIsEmptyCallback() and setIsEmptyCallback() with @method, 6.0 natively
-		if (
-			$this->isInstalledVersionAtLeast('symfony/form', '5.1.0.0')
-			&& $this->isInstalledVersionBelow('symfony/form', '6.0.0.0')
-		) {
-			$files[] = $stubsDir . '/Symfony/Component/Form/FormConfigBuilderInterfaceWithIsEmptyCallback.stub';
-			$files[] = $stubsDir . '/Symfony/Component/Form/FormConfigInterfaceWithIsEmptyCallback.stub';
-		} else {
-			$files[] = $stubsDir . '/Symfony/Component/Form/FormConfigBuilderInterface.stub';
-			$files[] = $stubsDir . '/Symfony/Component/Form/FormConfigInterface.stub';
 		}
 
 		if ($this->isInstalledVersionBelow('symfony/form', '6.2.0.0')) {
@@ -99,12 +84,11 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			&& !$this->isInstalledVersionBelow('symfony/http-foundation', '5.1.0.0')
 		) {
 			$files[] = $stubsDir . '/Symfony/Component/HttpFoundation/InputBag.stub';
+			$files[] = $stubsDir . '/Symfony/Component/HttpFoundation/RequestInputBagProperties.stub';
 
 			// symfony/http-foundation documents the string[] return types of Request methods from 6.2
 			if ($this->isInstalledVersionBelow('symfony/http-foundation', '6.2.0.0')) {
 				$files[] = $stubsDir . '/Symfony/Component/HttpFoundation/Request.stub';
-			} else {
-				$files[] = $stubsDir . '/Symfony/Component/HttpFoundation/RequestInputBagProperties.stub';
 			}
 		}
 

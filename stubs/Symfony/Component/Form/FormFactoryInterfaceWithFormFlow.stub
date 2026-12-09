@@ -10,6 +10,8 @@ use Symfony\Component\Form\Flow\FormFlowTypeInterface;
 interface FormFactoryInterface
 {
 	/**
+	 * @phpstan-phpdoc-additive
+	 *
 	 * @template TFormType of FormTypeInterface<TData>
 	 * @template TData
 	 *
@@ -18,12 +20,12 @@ interface FormFactoryInterface
 	 * @param array<string, mixed>    $options
 	 *
 	 * @phpstan-return ($type is class-string<FormFlowTypeInterface> ? FormFlowInterface : ($data is null ? FormInterface<null|TData> : FormInterface<TData>))
-	 *
-	 * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
 	 */
 	public function create(string $type = FormType::class, $data = null, array $options = []): FormInterface;
 
 	/**
+	 * @phpstan-phpdoc-additive
+	 *
 	 * @template TFormType of FormTypeInterface<TData>
 	 * @template TData
 	 *
@@ -32,12 +34,12 @@ interface FormFactoryInterface
 	 * @param array<string, mixed>    $options
 	 *
 	 * @phpstan-return ($type is class-string<FormFlowTypeInterface> ? FormFlowInterface : ($data is null ? FormInterface<null|TData> : FormInterface<TData>))
-	 *
-	 * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
 	 */
 	public function createNamed(string $name, string $type = FormType::class, $data = null, array $options = []): FormInterface;
 
 	/**
+	 * @phpstan-phpdoc-additive
+	 *
 	 * @template TFormType of FormTypeInterface<TData>
 	 * @template TData
 	 *
@@ -46,12 +48,12 @@ interface FormFactoryInterface
 	 * @param array<string, mixed>    $options
 	 *
 	 * @phpstan-return ($type is class-string<FormFlowTypeInterface> ? FormFlowBuilderInterface : ($data is null ? FormBuilderInterface<null|TData> : FormBuilderInterface<TData>))
-	 *
-	 * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
 	 */
 	public function createBuilder(string $type = FormType::class, $data = null, array $options = []): FormBuilderInterface;
 
 	/**
+	 * @phpstan-phpdoc-additive
+	 *
 	 * @template TFormType of FormTypeInterface<TData>
 	 * @template TData
 	 *
@@ -60,8 +62,6 @@ interface FormFactoryInterface
 	 * @param array<string, mixed>    $options
 	 *
 	 * @phpstan-return ($type is class-string<FormFlowTypeInterface> ? FormFlowBuilderInterface : ($data is null ? FormBuilderInterface<null|TData> : FormBuilderInterface<TData>))
-	 *
-	 * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
 	 */
 	public function createNamedBuilder(string $name, string $type = FormType::class, $data = null, array $options = []): FormBuilderInterface;
 }

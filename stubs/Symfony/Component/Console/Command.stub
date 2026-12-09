@@ -2,16 +2,12 @@
 
 namespace Symfony\Component\Console\Command;
 
-use Symfony\Component\Console\Exception\InvalidArgumentException;
-use Symfony\Component\Console\Exception\LogicException;
-
 class Command
 {
     /**
-     * @return \Symfony\Component\Console\Helper\HelperInterface
+     * @phpstan-phpdoc-additive
      *
-     * @throws LogicException
-     * @throws InvalidArgumentException
+     * @return \Symfony\Component\Console\Helper\HelperInterface
      */
     public function getHelper(string $name);
 }

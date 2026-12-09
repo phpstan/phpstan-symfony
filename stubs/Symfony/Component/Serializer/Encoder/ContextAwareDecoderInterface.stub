@@ -5,7 +5,8 @@ namespace Symfony\Component\Serializer\Encoder;
 interface ContextAwareDecoderInterface extends DecoderInterface
 {
     /**
-     * @param string $format
+     * @phpstan-phpdoc-additive
+     *
      * @param array<mixed> $context
      * @return bool
      */

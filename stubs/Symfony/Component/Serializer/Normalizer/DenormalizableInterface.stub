@@ -5,9 +5,9 @@ namespace Symfony\Component\Serializer\Normalizer;
 interface DenormalizableInterface
 {
     /**
-     * @param DenormalizerInterface $denormalizer
+     * @phpstan-phpdoc-additive
+     *
      * @param array<mixed>|string|int|float|bool $data
-     * @param string|null $format
      * @param array<mixed> $context
      *
      * @return void

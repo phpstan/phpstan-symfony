@@ -32,6 +32,12 @@ class ExtensionTest extends TypeInferenceTestCase
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/parameter_bag.php');
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/response_header_bag_get_cookies.php');
 
+		// Cookie::withSameSite() exists from symfony/http-foundation 5.1
+		$httpFoundationVersion = InstalledVersions::getVersion('symfony/http-foundation');
+		if ($httpFoundationVersion !== null && version_compare($httpFoundationVersion, '5.1.0.0', '>=')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/cookie_with_same_site.php');
+		}
+
 		if (class_exists('Symfony\Component\HttpFoundation\InputBag')) {
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/input_bag.php');
 		}
@@ -97,6 +103,12 @@ class ExtensionTest extends TypeInferenceTestCase
 		$formConfig = new ReflectionClass(FormConfigInterface::class);
 		if ($formConfig->hasMethod('getIsEmptyCallback') || strpos((string) $formConfig->getDocComment(), 'getIsEmptyCallback()') !== false) {
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/form_config_is_empty_callback.php');
+		}
+
+		// symfony/form documents @return void on the form type methods from 6.3
+		$formVersion = InstalledVersions::getVersion('symfony/form');
+		if ($formVersion !== null && version_compare($formVersion, '6.3.0.0', '>=')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/form_type_return_void.php');
 		}
 
 		if (interface_exists('Symfony\Component\Form\Flow\FormFlowTypeInterface')) {

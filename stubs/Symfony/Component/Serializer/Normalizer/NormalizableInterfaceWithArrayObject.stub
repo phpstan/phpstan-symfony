@@ -5,8 +5,8 @@ namespace Symfony\Component\Serializer\Normalizer;
 interface NormalizableInterface
 {
     /**
-     * @param NormalizerInterface $normalizer
-     * @param string|null $format
+     * @phpstan-phpdoc-additive
+     *
      * @param array<mixed> $context
      * @return array<mixed>|\ArrayObject<array-key, mixed>|string|int|float|bool|null
      */

@@ -3,6 +3,8 @@
 namespace Symfony\Component\Form;
 
 /**
+ * @phpstan-phpdoc-additive
+ *
  * @template TData
  *
  * @extends FormConfigInterface<TData>
