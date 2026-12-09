@@ -2,6 +2,7 @@
 
 namespace PHPStan\Type\Symfony;
 
+use Composer\InstalledVersions;
 use PHPStan\Testing\TypeInferenceTestCase;
 use ReflectionClass;
 use ReflectionMethod;
@@ -10,6 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 use function class_exists;
 use function interface_exists;
 use function strpos;
+use function version_compare;
 
 class ExtensionTest extends TypeInferenceTestCase
 {
@@ -66,6 +68,13 @@ class ExtensionTest extends TypeInferenceTestCase
 		}
 
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/denormalizer.php');
+
+		$serializerVersion = InstalledVersions::getVersion('symfony/serializer');
+		if ($serializerVersion !== null && version_compare($serializerVersion, '6.4.0.0', '<')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/normalizable_interface.php');
+		} elseif ($serializerVersion !== null && version_compare($serializerVersion, '8.1.0.0', '<')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/normalizable_interface_array_object.php');
+		}
 
 		if (interface_exists('Symfony\Component\Security\Core\Authorization\Voter\VoterInterface')) {
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/voter_interface.php');

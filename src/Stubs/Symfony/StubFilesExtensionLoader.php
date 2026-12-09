@@ -163,8 +163,14 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/Symfony/Component/Serializer/Exception/RuntimeException.stub';
 			$files[] = $stubsDir . '/Symfony/Component/Serializer/Exception/UnexpectedValueException.stub';
 			$files[] = $stubsDir . '/Symfony/Component/Serializer/Normalizer/DenormalizableInterface.stub';
-			$files[] = $stubsDir . '/Symfony/Component/Serializer/Normalizer/NormalizableInterface.stub';
 			$files[] = $stubsDir . '/Symfony/Component/Serializer/Normalizer/NormalizerInterface.stub';
+		}
+
+		// symfony/serializer 6.4 adds \ArrayObject|null to the native return type of NormalizableInterface::normalize()
+		if ($this->isInstalledVersionBelow('symfony/serializer', '6.4.0.0')) {
+			$files[] = $stubsDir . '/Symfony/Component/Serializer/Normalizer/NormalizableInterface.stub';
+		} elseif ($this->isInstalledVersionBelow('symfony/serializer', '8.1.0.0')) {
+			$files[] = $stubsDir . '/Symfony/Component/Serializer/Normalizer/NormalizableInterfaceWithArrayObject.stub';
 		}
 
 		if ($this->isInstalledVersionBelow('symfony/validator', '5.4.0.0')) {
