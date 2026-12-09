@@ -99,6 +99,12 @@ class ExtensionTest extends TypeInferenceTestCase
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/form_config_is_empty_callback.php');
 		}
 
+		// symfony/form documents @return void on the form type methods from 6.3
+		$formVersion = InstalledVersions::getVersion('symfony/form');
+		if ($formVersion !== null && version_compare($formVersion, '6.3.0.0', '>=')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/form_type_return_void.php');
+		}
+
 		if (interface_exists('Symfony\Component\Form\Flow\FormFlowTypeInterface')) {
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/form_flow.php');
 		}
