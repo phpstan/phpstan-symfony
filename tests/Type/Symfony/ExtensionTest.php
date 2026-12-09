@@ -70,6 +70,7 @@ class ExtensionTest extends TypeInferenceTestCase
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/FormInterface_getErrors.php');
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/cache.php');
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/form_data_type.php');
+		yield from $this->gatherAssertTypes(__DIR__ . '/data/form_builder_iterator.php');
 
 		$formConfig = new ReflectionClass(FormConfigInterface::class);
 		if ($formConfig->hasMethod('getIsEmptyCallback') || strpos((string) $formConfig->getDocComment(), 'getIsEmptyCallback()') !== false) {
