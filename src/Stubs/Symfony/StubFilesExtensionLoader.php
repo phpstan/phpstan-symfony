@@ -122,7 +122,6 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/Symfony/Component/PropertyAccess/Exception/InvalidArgumentException.stub';
 			$files[] = $stubsDir . '/Symfony/Component/PropertyAccess/Exception/RuntimeException.stub';
 			$files[] = $stubsDir . '/Symfony/Component/PropertyAccess/Exception/UnexpectedTypeException.stub';
-			$files[] = $stubsDir . '/Symfony/Component/PropertyAccess/PropertyAccessor.stub';
 			$files[] = $stubsDir . '/Symfony/Component/PropertyAccess/PropertyAccessorInterface.stub';
 			$files[] = $stubsDir . '/Symfony/Component/PropertyAccess/PropertyPathInterface.stub';
 		}
