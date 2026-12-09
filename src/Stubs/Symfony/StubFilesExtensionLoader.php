@@ -48,6 +48,15 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/Symfony/Component/EventDispatcher/GenericEvent.stub';
 		}
 
+		// symfony/form 7.4 returns FormFlowInterface and FormFlowBuilderInterface for FormFlowTypeInterface types
+		if ($this->isInstalledVersionAtLeast('symfony/form', '7.4.0.0')) {
+			$files[] = $stubsDir . '/Symfony/Bundle/FrameworkBundle/Controller/AbstractControllerWithFormFlow.stub';
+			$files[] = $stubsDir . '/Symfony/Component/Form/FormFactoryInterfaceWithFormFlow.stub';
+		} else {
+			$files[] = $stubsDir . '/Symfony/Bundle/FrameworkBundle/Controller/AbstractController.stub';
+			$files[] = $stubsDir . '/Symfony/Component/Form/FormFactoryInterface.stub';
+		}
+
 		if ($this->isInstalledVersionBelow('symfony/form', '6.2.0.0')) {
 			$files[] = $stubsDir . '/Symfony/Component/Form/Exception/ExceptionInterface.stub';
 			$files[] = $stubsDir . '/Symfony/Component/Form/Exception/RuntimeException.stub';
@@ -186,6 +195,21 @@ class StubFilesExtensionLoader implements StubFilesExtension
 		}
 
 		return $installedVersion !== null && version_compare($installedVersion, $maxVersion, '<');
+	}
+
+	private function isInstalledVersionAtLeast(string $package, string $minVersion): bool
+	{
+		if (!class_exists(InstalledVersions::class)) {
+			return false;
+		}
+
+		try {
+			$installedVersion = InstalledVersions::getVersion($package);
+		} catch (OutOfBoundsException $e) {
+			return false;
+		}
+
+		return $installedVersion !== null && version_compare($installedVersion, $minVersion, '>=');
 	}
 
 }
