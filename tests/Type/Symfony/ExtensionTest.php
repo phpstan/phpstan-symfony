@@ -32,6 +32,12 @@ class ExtensionTest extends TypeInferenceTestCase
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/parameter_bag.php');
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/response_header_bag_get_cookies.php');
 
+		// Cookie::withSameSite() exists from symfony/http-foundation 5.1
+		$httpFoundationVersion = InstalledVersions::getVersion('symfony/http-foundation');
+		if ($httpFoundationVersion !== null && version_compare($httpFoundationVersion, '5.1.0.0', '>=')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/cookie_with_same_site.php');
+		}
+
 		if (class_exists('Symfony\Component\HttpFoundation\InputBag')) {
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/input_bag.php');
 		}

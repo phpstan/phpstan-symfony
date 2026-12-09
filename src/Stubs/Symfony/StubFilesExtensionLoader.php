@@ -87,12 +87,11 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			&& !$this->isInstalledVersionBelow('symfony/http-foundation', '5.1.0.0')
 		) {
 			$files[] = $stubsDir . '/Symfony/Component/HttpFoundation/InputBag.stub';
+			$files[] = $stubsDir . '/Symfony/Component/HttpFoundation/RequestInputBagProperties.stub';
 
 			// symfony/http-foundation documents the string[] return types of Request methods from 6.2
 			if ($this->isInstalledVersionBelow('symfony/http-foundation', '6.2.0.0')) {
 				$files[] = $stubsDir . '/Symfony/Component/HttpFoundation/Request.stub';
-			} else {
-				$files[] = $stubsDir . '/Symfony/Component/HttpFoundation/RequestInputBagProperties.stub';
 			}
 		}
 
