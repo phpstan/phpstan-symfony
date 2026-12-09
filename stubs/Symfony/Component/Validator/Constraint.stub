@@ -5,6 +5,8 @@ namespace Symfony\Component\Validator;
 class Constraint
 {
     /**
+     * @phpstan-phpdoc-additive
+     *
      * @var array<string, string>
      */
     protected static $errorNames = [];
