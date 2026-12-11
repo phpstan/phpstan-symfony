@@ -2,12 +2,16 @@
 
 namespace PHPStan\Type\Symfony;
 
+use Composer\InstalledVersions;
 use PHPStan\Testing\TypeInferenceTestCase;
+use ReflectionClass;
 use ReflectionMethod;
+use Symfony\Component\Form\FormConfigInterface;
 use Symfony\Component\HttpFoundation\Request;
 use function class_exists;
 use function interface_exists;
 use function strpos;
+use function version_compare;
 
 class ExtensionTest extends TypeInferenceTestCase
 {
@@ -61,13 +65,43 @@ class ExtensionTest extends TypeInferenceTestCase
 
 		if (class_exists('Symfony\Component\HttpFoundation\InputBag')) {
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/input_bag_from_request.php');
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/request_methods.php');
 		}
 
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/denormalizer.php');
 
+		$serializerVersion = InstalledVersions::getVersion('symfony/serializer');
+		if ($serializerVersion !== null && version_compare($serializerVersion, '6.4.0.0', '<')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/normalizable_interface.php');
+		} elseif ($serializerVersion !== null && version_compare($serializerVersion, '8.1.0.0', '<')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/normalizable_interface_array_object.php');
+		}
+
+		if (interface_exists('Symfony\Component\Security\Core\Authorization\Voter\VoterInterface')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/voter_interface.php');
+		}
+
+		$validatorVersion = InstalledVersions::getVersion('symfony/validator');
+		if ($validatorVersion !== null && version_compare($validatorVersion, '7.1.0.0', '<')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/constraint.php');
+		}
+
+		yield from $this->gatherAssertTypes(__DIR__ . '/data/constraint_violation.php');
+
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/FormInterface_getErrors.php');
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/cache.php');
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/form_data_type.php');
+		yield from $this->gatherAssertTypes(__DIR__ . '/data/form_builder_iterator.php');
+		yield from $this->gatherAssertTypes(__DIR__ . '/data/form_view.php');
+
+		$formConfig = new ReflectionClass(FormConfigInterface::class);
+		if ($formConfig->hasMethod('getIsEmptyCallback') || strpos((string) $formConfig->getDocComment(), 'getIsEmptyCallback()') !== false) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/form_config_is_empty_callback.php');
+		}
+
+		if (interface_exists('Symfony\Component\Form\Flow\FormFlowTypeInterface')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/form_flow.php');
+		}
 
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/extension/with-configuration/WithConfigurationExtension.php');
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/extension/without-configuration/WithoutConfigurationExtension.php');

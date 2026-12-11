@@ -6,11 +6,15 @@ use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 
 interface VoterInterface
 {
+	public const ACCESS_GRANTED = 1;
+	public const ACCESS_ABSTAIN = 0;
+	public const ACCESS_DENIED = -1;
+
 	/**
 	 * @param mixed   $subject
 	 * @param mixed[] $attributes
 	 *
-	 * @return int
+	 * @return self::ACCESS_*
 	 */
 	public function vote(TokenInterface $token, $subject, array $attributes);
 }

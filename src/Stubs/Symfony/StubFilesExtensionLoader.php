@@ -48,6 +48,27 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/Symfony/Component/EventDispatcher/GenericEvent.stub';
 		}
 
+		// symfony/form 7.4 returns FormFlowInterface and FormFlowBuilderInterface for FormFlowTypeInterface types
+		if ($this->isInstalledVersionAtLeast('symfony/form', '7.4.0.0')) {
+			$files[] = $stubsDir . '/Symfony/Bundle/FrameworkBundle/Controller/AbstractControllerWithFormFlow.stub';
+			$files[] = $stubsDir . '/Symfony/Component/Form/FormFactoryInterfaceWithFormFlow.stub';
+		} else {
+			$files[] = $stubsDir . '/Symfony/Bundle/FrameworkBundle/Controller/AbstractController.stub';
+			$files[] = $stubsDir . '/Symfony/Component/Form/FormFactoryInterface.stub';
+		}
+
+		// symfony/form 5.x declares getIsEmptyCallback() and setIsEmptyCallback() with @method, 6.0 natively
+		if (
+			$this->isInstalledVersionAtLeast('symfony/form', '5.1.0.0')
+			&& $this->isInstalledVersionBelow('symfony/form', '6.0.0.0')
+		) {
+			$files[] = $stubsDir . '/Symfony/Component/Form/FormConfigBuilderInterfaceWithIsEmptyCallback.stub';
+			$files[] = $stubsDir . '/Symfony/Component/Form/FormConfigInterfaceWithIsEmptyCallback.stub';
+		} else {
+			$files[] = $stubsDir . '/Symfony/Component/Form/FormConfigBuilderInterface.stub';
+			$files[] = $stubsDir . '/Symfony/Component/Form/FormConfigInterface.stub';
+		}
+
 		if ($this->isInstalledVersionBelow('symfony/form', '6.2.0.0')) {
 			$files[] = $stubsDir . '/Symfony/Component/Form/Exception/ExceptionInterface.stub';
 			$files[] = $stubsDir . '/Symfony/Component/Form/Exception/RuntimeException.stub';
@@ -78,7 +99,13 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			&& !$this->isInstalledVersionBelow('symfony/http-foundation', '5.1.0.0')
 		) {
 			$files[] = $stubsDir . '/Symfony/Component/HttpFoundation/InputBag.stub';
-			$files[] = $stubsDir . '/Symfony/Component/HttpFoundation/Request.stub';
+
+			// symfony/http-foundation documents the string[] return types of Request methods from 6.2
+			if ($this->isInstalledVersionBelow('symfony/http-foundation', '6.2.0.0')) {
+				$files[] = $stubsDir . '/Symfony/Component/HttpFoundation/Request.stub';
+			} else {
+				$files[] = $stubsDir . '/Symfony/Component/HttpFoundation/RequestInputBagProperties.stub';
+			}
 		}
 
 		if ($this->isInstalledVersionBelow('symfony/messenger', '6.1.0.0')) {
@@ -101,7 +128,6 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/Symfony/Component/PropertyAccess/Exception/InvalidArgumentException.stub';
 			$files[] = $stubsDir . '/Symfony/Component/PropertyAccess/Exception/RuntimeException.stub';
 			$files[] = $stubsDir . '/Symfony/Component/PropertyAccess/Exception/UnexpectedTypeException.stub';
-			$files[] = $stubsDir . '/Symfony/Component/PropertyAccess/PropertyAccessor.stub';
 			$files[] = $stubsDir . '/Symfony/Component/PropertyAccess/PropertyAccessorInterface.stub';
 			$files[] = $stubsDir . '/Symfony/Component/PropertyAccess/PropertyPathInterface.stub';
 		}
@@ -142,13 +168,24 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/Symfony/Component/Serializer/Exception/RuntimeException.stub';
 			$files[] = $stubsDir . '/Symfony/Component/Serializer/Exception/UnexpectedValueException.stub';
 			$files[] = $stubsDir . '/Symfony/Component/Serializer/Normalizer/DenormalizableInterface.stub';
-			$files[] = $stubsDir . '/Symfony/Component/Serializer/Normalizer/NormalizableInterface.stub';
 			$files[] = $stubsDir . '/Symfony/Component/Serializer/Normalizer/NormalizerInterface.stub';
 		}
 
-		if ($this->isInstalledVersionBelow('symfony/validator', '5.4.0.0')) {
-			$files[] = $stubsDir . '/Symfony/Component/Validator/ConstraintViolationInterface.stub';
+		// symfony/serializer 6.4 adds \ArrayObject|null to the native return type of NormalizableInterface::normalize()
+		if ($this->isInstalledVersionBelow('symfony/serializer', '6.4.0.0')) {
+			$files[] = $stubsDir . '/Symfony/Component/Serializer/Normalizer/NormalizableInterface.stub';
+		} elseif ($this->isInstalledVersionBelow('symfony/serializer', '8.1.0.0')) {
+			$files[] = $stubsDir . '/Symfony/Component/Serializer/Normalizer/NormalizableInterfaceWithArrayObject.stub';
+		}
+
+		// symfony/validator declares ConstraintViolationListInterface::__toString() with @method from 6.1
+		if ($this->isInstalledVersionBelow('symfony/validator', '6.1.0.0')) {
 			$files[] = $stubsDir . '/Symfony/Component/Validator/ConstraintViolationListInterface.stub';
+		}
+
+		// symfony/validator declares all @method tags of ConstraintViolationInterface from 6.3
+		if ($this->isInstalledVersionBelow('symfony/validator', '6.3.0.0')) {
+			$files[] = $stubsDir . '/Symfony/Component/Validator/ConstraintViolationInterface.stub';
 		}
 
 		if ($this->isInstalledVersionBelow('symfony/validator', '7.1.0.0')) {
@@ -186,6 +223,21 @@ class StubFilesExtensionLoader implements StubFilesExtension
 		}
 
 		return $installedVersion !== null && version_compare($installedVersion, $maxVersion, '<');
+	}
+
+	private function isInstalledVersionAtLeast(string $package, string $minVersion): bool
+	{
+		if (!class_exists(InstalledVersions::class)) {
+			return false;
+		}
+
+		try {
+			$installedVersion = InstalledVersions::getVersion($package);
+		} catch (OutOfBoundsException $e) {
+			return false;
+		}
+
+		return $installedVersion !== null && version_compare($installedVersion, $minVersion, '>=');
 	}
 
 }
