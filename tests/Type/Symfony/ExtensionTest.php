@@ -8,6 +8,7 @@ use Symfony\Component\HttpFoundation\Request;
 use function class_exists;
 use function interface_exists;
 use function strpos;
+use const PHP_VERSION_ID;
 
 class ExtensionTest extends TypeInferenceTestCase
 {
@@ -68,6 +69,10 @@ class ExtensionTest extends TypeInferenceTestCase
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/FormInterface_getErrors.php');
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/cache.php');
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/form_data_type.php');
+
+		if (PHP_VERSION_ID >= 80000) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/form_as_form_type.php');
+		}
 
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/extension/with-configuration/WithConfigurationExtension.php');
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/extension/without-configuration/WithoutConfigurationExtension.php');
