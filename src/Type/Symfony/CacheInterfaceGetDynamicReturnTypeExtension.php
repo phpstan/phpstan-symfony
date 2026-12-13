@@ -8,6 +8,7 @@ use PHPStan\Reflection\MethodReflection;
 use PHPStan\Reflection\ParametersAcceptorSelector;
 use PHPStan\Type\DynamicMethodReturnTypeExtension;
 use PHPStan\Type\GeneralizePrecision;
+use PHPStan\Type\IntegerRangeType;
 use PHPStan\Type\Type;
 
 final class CacheInterfaceGetDynamicReturnTypeExtension implements DynamicMethodReturnTypeExtension
@@ -37,6 +38,11 @@ final class CacheInterfaceGetDynamicReturnTypeExtension implements DynamicMethod
 				$callbackReturnType->getCallableParametersAcceptors($scope),
 			);
 			$returnType = $parametersAcceptor->getReturnType();
+
+			// Generalizing an integer range would discard both bounds.
+			if ($returnType instanceof IntegerRangeType) {
+				return $returnType;
+			}
 
 			// generalize template parameters
 			return $returnType->generalize(GeneralizePrecision::templateArgument());
