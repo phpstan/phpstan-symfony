@@ -73,6 +73,12 @@ parameters:
 			path: tests/Symfony/RequiredAutowiringExtensionTest.php
 
 		-
+			message: '#^Accessing PHPStan\\Rules\\Methods\\CallMethodsRule\:\:class is not covered by backward compatibility promise\. The class might change in a minor PHPStan version\.$#'
+			identifier: phpstanApi.classConstant
+			count: 1
+			path: tests/Type/Symfony/AsFormTypeIgnoreErrorExtensionTest.php
+
+		-
 			message: '#^Accessing PHPStan\\Rules\\Comparison\\ImpossibleCheckTypeMethodCallRule\:\:class is not covered by backward compatibility promise\. The class might change in a minor PHPStan version\.$#'
 			identifier: phpstanApi.classConstant
 			count: 1
