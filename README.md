@@ -30,6 +30,7 @@ This extension provides following features:
 * Provides correct return type for `CacheInterface::get()` method based on the callback return type.
 * Provides correct return type for `BrowserKitAssertionsTrait::getClient()` method.
 * Provides configurable return type resolution for methods that internally use Messenger `HandleTrait`.
+* Provides the arguments of closures in the `#[Cache]`, `#[IsCsrfTokenValid]`, `#[IsGranted]`, `#[Lock]` and `#[RateLimit]` attributes of a controller action: the action's arguments by name, the request and the controller.
 * Notifies you when you try to get an unregistered service from the container.
 * Notifies you when you try to get a private service from the container.
 * Notifies you when you access undefined console command arguments or options.
