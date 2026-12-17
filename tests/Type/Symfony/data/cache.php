@@ -40,3 +40,12 @@ function testCacheCallableReturnTypeGeneralization(\Symfony\Contracts\Cache\Cach
 
 	assertType('stdClass', $result);
 };
+
+/**
+ * @param non-negative-int $count
+ */
+function testCacheIntegerRange(\Symfony\Contracts\Cache\CacheInterface $cache, int $count): void {
+	$result = $cache->get('count', static fn () => $count);
+
+	assertType('int<0, max>', $result);
+}
