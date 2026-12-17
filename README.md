@@ -34,6 +34,7 @@ This extension provides following features:
 * Notifies you when you try to get a private service from the container.
 * Notifies you when you access undefined console command arguments or options.
 * Validates default values of console command arguments and options.
+* Notifies you when the result of an immutable Symfony String method is unused.
 * Recognizes `@required` annotation and `#[Required]` attribute for autowiring properties and methods.
 * Optionally correct return types for `InputInterface::getArgument()`, `::getOption()`, `::getOptions()`, `::hasArgument()`, and `::hasOption()`.
 * Optionally provides correct return type for `Command::getHelper()` method.
