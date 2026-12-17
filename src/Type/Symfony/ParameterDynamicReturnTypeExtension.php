@@ -10,6 +10,7 @@ use PHPStan\Reflection\MethodReflection;
 use PHPStan\ShouldNotHappenException;
 use PHPStan\Symfony\ParameterMap;
 use PHPStan\Symfony\ParameterResultCacheValueExtension;
+use PHPStan\Type\Accessory\AccessoryArrayListType;
 use PHPStan\Type\ArrayType;
 use PHPStan\Type\BooleanType;
 use PHPStan\Type\Constant\ConstantArrayType;
@@ -175,10 +176,16 @@ final class ParameterDynamicReturnTypeExtension implements DynamicMethodReturnTy
 				)->getArray();
 			}
 
-			return new ArrayType(
+			$arrayType = new ArrayType(
 				TypeCombinator::union(...array_map(fn ($item): Type => $this->generalizeTypeFromValue($scope, $item), array_keys($value))),
 				TypeCombinator::union(...array_map(fn ($item): Type => $this->generalizeTypeFromValue($scope, $item), array_values($value))),
 			);
+
+			if ($value === array_values($value)) {
+				return TypeCombinator::intersect($arrayType, new AccessoryArrayListType());
+			}
+
+			return $arrayType;
 		}
 
 		if (
