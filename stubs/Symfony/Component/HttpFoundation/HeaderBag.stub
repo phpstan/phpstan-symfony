@@ -3,13 +3,13 @@
 namespace Symfony\Component\HttpFoundation;
 
 /**
- * @implements \IteratorAggregate<string, string|string[]>
+ * @implements \IteratorAggregate<string, list<string|null>>
  */
 class HeaderBag implements \IteratorAggregate
 {
 
 	/**
-	 * @phpstan-return \Traversable<string, string|string[]>
+	 * @return \ArrayIterator<string, list<string|null>>
 	 */
 	public function getIterator() {}
 

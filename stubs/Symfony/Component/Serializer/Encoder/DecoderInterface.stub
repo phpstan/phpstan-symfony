@@ -15,11 +15,4 @@ interface DecoderInterface
      * @throws UnexpectedValueException
      */
     public function decode($data, $format, array $context = []);
-
-    /**
-     * @param string $format Format name
-     * @param array<mixed> $context
-     * @return bool
-     */
-    public function supportsDecoding($format, array $context = []);
 }
