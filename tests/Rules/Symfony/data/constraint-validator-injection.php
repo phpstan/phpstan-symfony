@@ -80,3 +80,29 @@ class NotAConstraintValidator
 	}
 
 }
+
+class SubtypeInjection extends ConstraintValidator
+{
+
+	public function __construct(\Symfony\Component\Validator\Validator\RecursiveValidator $validator)
+	{
+	}
+
+	public function validate($value, Constraint $constraint): void
+	{
+	}
+
+}
+
+class SupertypeParameter extends ConstraintValidator
+{
+
+	public function __construct(object $service)
+	{
+	}
+
+	public function validate($value, Constraint $constraint): void
+	{
+	}
+
+}

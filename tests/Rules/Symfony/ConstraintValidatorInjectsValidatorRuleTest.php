@@ -38,6 +38,7 @@ final class ConstraintValidatorInjectsValidatorRuleTest extends RuleTestCase
 			[sprintf($message, 'ConstructorInjection', '__construct'), 12, $tip],
 			[sprintf($message, 'NullableConstructorInjection', '__construct'), 25, $tip],
 			[sprintf($message, 'RequiredAnnotationInjection', 'setValidator'), 39, $tip],
+			[sprintf($message, 'SubtypeInjection', '__construct'), 87, $tip],
 		]);
 	}
 
