@@ -300,6 +300,12 @@ services:
 			- phpstan.properties.readWriteExtension
 			- phpstan.additionalConstructorsExtension
 
+	# Initialization checks for #[LiveProp] properties of Symfony UX Live Components
+	-
+		class: PHPStan\Symfony\LivePropExtension
+		tags:
+			- phpstan.properties.readWriteExtension
+
 	# CacheInterface::get() return type
 	-
 		factory: PHPStan\Type\Symfony\CacheInterfaceGetDynamicReturnTypeExtension
