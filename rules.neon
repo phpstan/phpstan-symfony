@@ -5,4 +5,10 @@ rules:
 	- PHPStan\Rules\Symfony\InvalidArgumentDefaultValueRule
 	- PHPStan\Rules\Symfony\UndefinedOptionRule
 	- PHPStan\Rules\Symfony\InvalidOptionDefaultValueRule
+	- PHPStan\Rules\Symfony\OptionsResolverCapturedOptionsRule
 
+services:
+	-
+		class: PHPStan\Symfony\CallArgumentClosureVisitor
+		tags:
+			- phpstan.parser.richParserNodeVisitor
