@@ -6,3 +6,4 @@ rules:
 	- PHPStan\Rules\Symfony\UndefinedOptionRule
 	- PHPStan\Rules\Symfony\InvalidOptionDefaultValueRule
 
+	- PHPStan\Rules\Symfony\ConstraintValidatorInjectsValidatorRule
