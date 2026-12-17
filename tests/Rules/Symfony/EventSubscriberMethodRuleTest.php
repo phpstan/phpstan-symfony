@@ -25,7 +25,7 @@ final class EventSubscriberMethodRuleTest extends RuleTestCase
 
 		$this->analyse(
 			[
-				__DIR__ . '/ExampleEventSubscriber.php',
+				__DIR__ . '/../data/event-subscriber.php',
 			],
 			[
 				[
